@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pandas
+openpyxl
+pydantic[email]
+python-multipart

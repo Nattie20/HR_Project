@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compensation &amp; Pay Revision Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --canvas-bg: #090d16;
+      --panel-left: #0d1321;
+      --panel-right: #ffffff;
+      --ink-dark: #0b1220;
+      --ink-body: #475569;
+      --ink-muted: #64748b;
+      --ink-light: #f8fafc;
+      --ink-light-muted: #94a3b8;
+      --line-light: #e2e8f0;
+      --line-dark: rgba(148, 163, 184, 0.14);
+      --brand: #0f172a;
+      --brand-hover: #1e293b;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.12);
+      --accent-ring: rgba(13, 148, 136, 0.22);
+      --ok-bg: #ecfdf5;
+      --ok-line: #a7f3d0;
+      --ok-ink: #065f46;
+      --err-bg: #fef2f2;
+      --err-line: #fecaca;
+      --err-ink: #991b1b;
+      --shadow-xl: 0 32px 80px -20px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+      --radius-shell: 24px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      background-color: var(--canvas-bg);
+      background-image:
+        radial-gradient(1100px 620px at 12% 8%, rgba(13, 148, 136, 0.14), transparent 60%),
+        radial-gradient(950px 580px at 92% 92%, rgba(56, 189, 248, 0.09), transparent 58%),
+        linear-gradient(180deg, #090d16 0%, #0b101b 100%);
+      color: var(--ink-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .portal-shell {
+      width: 100%;
+      max-width: 980px;
+      min-height: 580px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      border-radius: var(--radius-shell);
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      background: var(--panel-right);
+    }
+
+    /* Left Executive & Security Rail */
+    .rail {
+      background:
+        radial-gradient(520px 340px at 20% 0%, rgba(20, 184, 166, 0.16), transparent 65%),
+        linear-gradient(175deg, #0e1525 0%, #090e1a 100%);
+      color: var(--ink-light);
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--line-dark);
+      position: relative;
+    }
+
+    .org-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .org-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #14b8a6 0%, #0284c7 100%);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 8px 24px rgba(20, 184, 166, 0.28);
+    }
+
+    .org-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #f8fafc;
+    }
+
+    .org-sub {
+      font-size: 11.5px;
+      color: var(--ink-light-muted);
+      margin-top: 1px;
+    }
+
+    .rail-body {
+      margin: 38px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.1);
+      border: 1px solid rgba(94, 234, 212, 0.22);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2dd4bf;
+    }
+
+    .rail-body h2 {
+      font-size: 27px;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .rail-body p {
+      font-size: 13.8px;
+      line-height: 1.65;
+      color: var(--ink-light-muted);
+      margin-bottom: 26px;
+    }
+
+    .protocol-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .protocol-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .protocol-item.is-current {
+      background: rgba(20, 184, 166, 0.08);
+      border-color: rgba(45, 212, 191, 0.34);
+    }
+
+    .protocol-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      margin-top: 1px;
+    }
+
+    .protocol-item.is-current .protocol-num {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+
+    .protocol-item.is-done .protocol-num {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .protocol-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+      display: block;
+    }
+
+    .protocol-desc {
+      font-size: 12px;
+      color: var(--ink-light-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .rail-foot {
+      font-size: 11.5px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .mono-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    /* Right Interactive Workspace */
+    .workspace {
+      background: var(--panel-right);
+      padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .workspace-inner {
+      width: 100%;
+      max-width: 410px;
+      margin: 0 auto;
+    }
+
+    .progress-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .seg {
+      height: 4px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .seg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--brand), var(--accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 340ms var(--ease);
+    }
+
+    .seg.active::after,
+    .seg.done::after {
+      transform: scaleX(1);
+    }
+
+    .step-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .heading h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink-dark);
+      margin-bottom: 8px;
+    }
+
+    .heading p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-body);
+      margin-bottom: 24px;
+    }
+
+    .banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      border: 1px solid transparent;
+      animation: riseIn 220ms var(--ease);
+    }
+
+    .banner.show {
+      display: flex;
+    }
+
+    .banner.error {
+      background: var(--err-bg);
+      border-color: var(--err-line);
+      color: var(--err-ink);
+    }
+
+    .banner.success {
+      background: var(--ok-bg);
+      border-color: var(--ok-line);
+      color: var(--ok-ink);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .field-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 50px;
+      padding: 0 15px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink-dark);
+      background: #f8fafc;
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition:
+        border-color 180ms var(--ease),
+        background-color 180ms var(--ease),
+        box-shadow 180ms var(--ease);
+    }
+
+    .text-input::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .text-input:hover {
+      border-color: #cbd5e1;
+    }
+
+    .text-input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-ring);
+    }
+
+    .identity-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 13px;
+      background: #f8fafc;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+    }
+
+    .identity-email {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-dark);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ghost-action {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    .ghost-action:hover:not(:disabled) {
+      background: var(--accent-soft);
+    }
+
+    .ghost-action:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .code-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+    }
+
+    .code-digit {
+      height: 56px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      background: #f8fafc;
+      border: 1.5px solid var(--line-light);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition:
+        border-color 180ms var(--ease),
+        background-color 180ms var(--ease),
+        box-shadow 180ms var(--ease),
+        transform 120ms var(--ease);
+    }
+
+    .code-digit:hover {
+      border-color: #cbd5e1;
+    }
+
+    .code-digit:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-ring);
+      transform: translateY(-1px);
+    }
+
+    .code-digit.filled {
+      background: #ffffff;
+      border-color: #94a3b8;
+    }
+
+    .btn-submit {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.45);
+      transition:
+        background-color 180ms var(--ease),
+        transform 130ms var(--ease),
+        box-shadow 180ms var(--ease);
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--brand-hover);
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.52);
+    }
+
+    .btn-submit:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 15px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .is-loading .spinner {
+      display: inline-block;
+    }
+
+    .receipt-card {
+      text-align: left;
+    }
+
+    .receipt-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-line);
+      color: var(--ok-ink);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .receipt-table {
+      background: #f8fafc;
+      border: 1px solid var(--line-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin: 20px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .receipt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .receipt-row span:first-child {
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .receipt-row span:last-child {
+      color: var(--ink-dark);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .receipt-row .mono-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+    }
+
+    .disclosure {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    .stage {
+      display: none;
+    }
+
+    .stage.active {
+      display: block;
+      animation: riseIn 260ms var(--ease);
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .portal-shell {
+        max-width: 520px;
+        min-height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .rail {
+        padding: 28px 26px;
+        border-right: none;
+        border-bottom: 1px solid var(--line-dark);
+      }
+
+      .rail-body {
+        margin: 22px 0;
+      }
+
+      .rail-body h2 {
+        font-size: 22px;
+      }
+
+      .workspace {
+        padding: 32px 26px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      body {
+        padding: 14px 12px;
+      }
+
+      .rail,
+      .workspace {
+        padding: 24px 20px;
+      }
+
+      .code-grid {
+        gap: 6px;
+      }
+
+      .code-digit {
+        height: 48px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-shell">
+    <!-- Left Rail -->
+    <aside class="rail" aria-label="Verification overview">
+      <div>
+        <div class="org-header">
+          <div class="org-mark" aria-hidden="true">HR</div>
+          <div>
+            <div class="org-title">People &amp; Compensation</div>
+            <div class="org-sub">Confidential Payroll Dispatch</div>
+          </div>
+        </div>
+
+        <div class="rail-body">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Verified Email Delivery</span>
+          </div>
+          <h2>Receive your pay &amp; adjustment summary directly.</h2>
+          <p>
+            Verify ownership of your registered address first. Once confirmed, your compensation
+            breakdown is dispatched straight to your inbox.
+          </p>
+
+          <ul class="protocol-list">
+            <li class="protocol-item is-current" id="rail-step-1">
+              <span class="protocol-num">01</span>
+              <span>
+                <span class="protocol-title">Confirm registered email</span>
+                <span class="protocol-desc">Corporate domain or registered external address</span>
+              </span>
+            </li>
+            <li class="protocol-item" id="rail-step-2">
+              <span class="protocol-num">02</span>
+              <span>
+                <span class="protocol-title">Enter 6-digit passkey</span>
+                <span class="protocol-desc">Single-use code valid for 5 minutes</span>
+              </span>
+            </li>
+            <li class="protocol-item" id="rail-step-3">
+              <span class="protocol-num">03</span>
+              <span>
+                <span class="protocol-title">Full statement emailed</span>
+                <span class="protocol-desc">Current salary, raise amount &amp; revised salary</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="rail-foot">
+        <span>Zero on-screen salary exposure</span>
+        <span class="mono-tag">OTP · 5m TTL</span>
+      </div>
+    </aside>
+
+    <!-- Right Workspace -->
+    <main class="workspace">
+      <div class="workspace-inner">
+        <div class="progress-strip" aria-hidden="true">
+          <div class="seg active" id="seg-1"></div>
+          <div class="seg" id="seg-2"></div>
+          <div class="seg" id="seg-3"></div>
+        </div>
+
+        <div id="banner" class="banner" role="alert" aria-live="polite"></div>
+
+        <!-- Stage 1: Email Entry -->
+        <section id="stage-email" class="stage active">
+          <div class="step-kicker">STEP 01 OF 02 · IDENTITY CHECK</div>
+          <div class="heading">
+            <h1>Enter your email address</h1>
+            <p>We’ll send a 6-digit verification code to confirm your inbox before releasing your figures.</p>
+          </div>
+
+          <form id="email-form" novalidate>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="email-input">Email address</label>
+              </div>
+              <input
+                id="email-input"
+                type="email"
+                class="text-input"
+                placeholder="you@company.com or you@gmail.com"
+                autocomplete="email"
+                spellcheck="false"
+                required
+              />
+              <p class="field-note">
+                Works with both company and registered personal addresses (e.g., Gmail). Check Spam/Junk if delayed.
+              </p>
+            </div>
+
+            <button type="submit" id="send-code-btn" class="btn-submit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Send Verification Code</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Stage 2: OTP Verification -->
+        <section id="stage-otp" class="stage">
+          <div class="step-kicker">STEP 02 OF 02 · PASSKEY VERIFICATION</div>
+          <div class="heading">
+            <h1>Check your inbox</h1>
+            <p>Enter the 6-digit verification code sent to your email to trigger your compensation statement.</p>
+          </div>
+
+          <div class="identity-pill">
+            <span id="current-email-label" class="identity-email"></span>
+            <button type="button" id="edit-email-btn" class="ghost-action">Change</button>
+          </div>
+
+          <form id="otp-form" novalidate>
+            <div class="form-group">
+              <div class="label-row">
+                <label for="digit-0">6-digit code</label>
+              </div>
+              <div class="code-grid" id="code-grid">
+                <input type="text" inputmode="numeric" maxlength="1" class="code-digit" id="digit-0" autocomplete="one-time-code" aria-label="Digit 1" />
+                <input type="text" inputmode="numeric" maxlength="1" class="code-digit" id="digit-1" aria-label="Digit 2" />
+                <input type="text" inputmode="numeric" maxlength="1" class="code-digit" id="digit-2" aria-label="Digit 3" />
+                <input type="text" inputmode="numeric" maxlength="1" class="code-digit" id="digit-3" aria-label="Digit 4" />
+                <input type="text" inputmode="numeric" maxlength="1" class="code-digit" id="digit-4" aria-label="Digit 5" />
+                <input type="text" inputmode="numeric" maxlength="1" class="code-digit" id="digit-5" aria-label="Digit 6" />
+              </div>
+            </div>
+
+            <button type="submit" id="verify-code-btn" class="btn-submit">
+              <span class="spinner" aria-hidden="true"></span>
+              <span>Verify &amp; Send Statement</span>
+            </button>
+
+            <div class="meta-bar">
+              <span id="timer-label">Code expires in 5 minutes</span>
+              <button type="button" id="resend-code-btn" class="ghost-action" disabled>Resend code</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Stage 3: Dispatched -->
+        <section id="stage-done" class="stage">
+          <div class="receipt-card">
+            <div class="receipt-badge" aria-hidden="true">✓</div>
+            <div class="step-kicker">COMPLETED · STATEMENT DISPATCHED</div>
+            <div class="heading">
+              <h1>Statement sent to your inbox</h1>
+              <p>Your verification succeeded and your compensation email has been dispatched.</p>
+            </div>
+
+            <div class="receipt-table">
+              <div class="receipt-row">
+                <span>Recipient</span>
+                <span id="receipt-email" class="mono-val"></span>
+              </div>
+              <div class="receipt-row">
+                <span>Included details</span>
+                <span>Current salary, raise &amp; new salary</span>
+              </div>
+              <div class="receipt-row">
+                <span>Delivery</span>
+                <span>Direct email</span>
+              </div>
+            </div>
+
+            <button type="button" id="new-request-btn" class="btn-submit">Done — Start Over</button>
+          </div>
+        </section>
+
+        <p class="disclosure">
+          Salary figures are never displayed in this browser window and are sent only after passkey verification.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Update this base URL when deploying on the internal server if needed
+    const API_BASE_URL = "";
+
+    const stageEmail = document.getElementById("stage-email");
+    const stageOtp = document.getElementById("stage-otp");
+    const stageDone = document.getElementById("stage-done");
+
+    const seg1 = document.getElementById("seg-1");
+    const seg2 = document.getElementById("seg-2");
+    const seg3 = document.getElementById("seg-3");
+
+    const railStep1 = document.getElementById("rail-step-1");
+    const railStep2 = document.getElementById("rail-step-2");
+    const railStep3 = document.getElementById("rail-step-3");
+
+    const banner = document.getElementById("banner");
+    const emailForm = document.getElementById("email-form");
+    const emailInput = document.getElementById("email-input");
+    const sendCodeBtn = document.getElementById("send-code-btn");
+
+    const otpForm = document.getElementById("otp-form");
+    const verifyCodeBtn = document.getElementById("verify-code-btn");
+    const currentEmailLabel = document.getElementById("current-email-label");
+    const editEmailBtn = document.getElementById("edit-email-btn");
+    const resendCodeBtn = document.getElementById("resend-code-btn");
+    const timerLabel = document.getElementById("timer-label");
+    const receiptEmail = document.getElementById("receipt-email");
+    const newRequestBtn = document.getElementById("new-request-btn");
+
+    const digits = Array.from(document.querySelectorAll(".code-digit"));
+
+    let activeEmail = "";
+    let countdownId = null;
+
+    function showBanner(msg, variant = "error") {
+      banner.textContent = msg;
+      banner.className = `banner show ${variant}`;
+    }
+
+    function clearBanner() {
+      banner.textContent = "";
+      banner.className = "banner";
+    }
+
+    function setBusy(btn, busy) {
+      btn.disabled = busy;
+      btn.classList.toggle("is-loading", busy);
+    }
+
+    function syncRail(step) {
+      railStep1.className = `protocol-item ${step === 1 ? "is-current" : step > 1 ? "is-done" : ""}`;
+      railStep2.className = `protocol-item ${step === 2 ? "is-current" : step > 2 ? "is-done" : ""}`;
+      railStep3.className = `protocol-item ${step === 3 ? "is-current" : ""}`;
+
+      seg1.className = `seg ${step === 1 ? "active" : "done"}`;
+      seg2.className = `seg ${step === 2 ? "active" : step > 2 ? "done" : ""}`;
+      seg3.className = `seg ${step === 3 ? "active" : ""}`;
+    }
+
+    function goToStage(step) {
+      clearBanner();
+      stageEmail.classList.toggle("active", step === 1);
+      stageOtp.classList.toggle("active", step === 2);
+      stageDone.classList.toggle("active", step === 3);
+      syncRail(step);
+    }
+
+    function resetDigits() {
+      digits.forEach((d) => {
+        d.value = "";
+        d.classList.remove("filled");
+      });
+    }
+
+    function readCode() {
+      return digits.map((d) => d.value.trim()).join("");
+    }
+
+    function startCooldown(seconds = 45) {
+      clearInterval(countdownId);
+      let left = seconds;
+      resendCodeBtn.disabled = true;
+      timerLabel.textContent = `Resend available in ${left}s`;
+
+      countdownId = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(countdownId);
+          resendCodeBtn.disabled = false;
+          timerLabel.textContent = "Didn't receive it?";
+        } else {
+          timerLabel.textContent = `Resend available in ${left}s`;
+        }
+      }, 1000);
+    }
+
+    async function postRequestOtp(email) {
+      const res = await fetch(`${API_BASE_URL}/request-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(payload.detail || "Unable to send verification code. Please try again.");
+      }
+      return payload;
+    }
+
+    emailForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearBanner();
+
+      const value = emailInput.value.trim();
+      const validFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!value || !validFormat.test(value)) {
+        showBanner("Please enter a valid email address.");
+        emailInput.focus();
+        return;
+      }
+
+      setBusy(sendCodeBtn, true);
+      try {
+        await postRequestOtp(value);
+        activeEmail = value;
+        currentEmailLabel.textContent = activeEmail;
+        resetDigits();
+        goToStage(2);
+        startCooldown(45);
+        digits[0].focus();
+      } catch (err) {
+        showBanner(err.message);
+      } finally {
+        setBusy(sendCodeBtn, false);
+      }
+    });
+
+    resendCodeBtn.addEventListener("click", async () => {
+      if (!activeEmail) return;
+      clearBanner();
+      setBusy(resendCodeBtn, true);
+      try {
+        await postRequestOtp(activeEmail);
+        resetDigits();
+        startCooldown(45);
+        showBanner("A fresh 6-digit code has been sent to your email.", "success");
+        digits[0].focus();
+      } catch (err) {
+        showBanner(err.message);
+      } finally {
+        setBusy(resendCodeBtn, false);
+      }
+    });
+
+    editEmailBtn.addEventListener("click", () => {
+      clearInterval(countdownId);
+      resetDigits();
+      goToStage(1);
+      emailInput.focus();
+    });
+
+    digits.forEach((box, idx) => {
+      box.addEventListener("input", (e) => {
+        const clean = e.target.value.replace(/\D/g, "");
+        if (!clean) {
+          e.target.value = "";
+          e.target.classList.remove("filled");
+          return;
+        }
+
+        if (clean.length > 1) {
+          clean
+            .slice(0, 6 - idx)
+            .split("")
+            .forEach((ch, offset) => {
+              const target = digits[idx + offset];
+              target.value = ch;
+              target.classList.add("filled");
+            });
+          digits[Math.min(idx + clean.length, 5)].focus();
+          return;
+        }
+
+        e.target.value = clean;
+        e.target.classList.add("filled");
+        if (idx < 5) {
+          digits[idx + 1].focus();
+        }
+      });
+
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && idx > 0) {
+          digits[idx - 1].value = "";
+          digits[idx - 1].classList.remove("filled");
+          digits[idx - 1].focus();
+        }
+      });
+
+      box.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const raw = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+        if (!raw) return;
+        raw.split("").forEach((ch, i) => {
+          digits[i].value = ch;
+          digits[i].classList.add("filled");
+        });
+        digits[Math.min(raw.length, 5)].focus();
+      });
+    });
+
+    otpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearBanner();
+
+      const code = readCode();
+      if (code.length < 6) {
+        showBanner("Please enter all 6 digits of your verification code.");
+        digits[0].focus();
+        return;
+      }
+
+      setBusy(verifyCodeBtn, true);
+      try {
+        const res = await fetch(`${API_BASE_URL}/verify-otp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: activeEmail, code }),
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(payload.detail || "Invalid or expired verification code.");
+        }
+
+        clearInterval(countdownId);
+        receiptEmail.textContent = activeEmail;
+        goToStage(3);
+      } catch (err) {
+        showBanner(err.message);
+      } finally {
+        setBusy(verifyCodeBtn, false);
+      }
+    });
+
+    newRequestBtn.addEventListener("click", () => {
+      activeEmail = "";
+      emailInput.value = "";
+      resetDigits();
+      goToStage(1);
+      emailInput.focus();
+    });
+  </script>
+</body>
+</html>

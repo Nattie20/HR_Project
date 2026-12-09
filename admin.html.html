@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payroll Admin · Upload Compensation Sheet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      background: #f4f6f9;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 500px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+    }
+
+    .top-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #4f46e5;
+      background: #eef2ff;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 13.5px;
+      color: #6b7280;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input[type="password"]:focus {
+      border-color: #4f46e5;
+    }
+
+    .dropzone {
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 22px 16px;
+      text-align: center;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: #4f46e5;
+      background: #f5f7ff;
+    }
+
+    .dropzone input[type="file"] {
+      display: none;
+    }
+
+    .dz-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .dz-hint {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .file-picked {
+      margin-top: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: #374151;
+      word-break: break-all;
+    }
+
+    button {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    button:hover:not(:disabled) {
+      background: #1f2937;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .msg {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .msg.show { display: block; }
+    .msg.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .msg.err { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .cols-note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #6b7280;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "JetBrains Mono", monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <span class="top-tag">ADMIN · PAYROLL DATA</span>
+    <h1>Upload Compensation Sheet</h1>
+    <p class="sub">Upload an <strong>.xlsx</strong> file to update employee compensation records used by the verification portal.</p>
+
+    <form id="upload-form">
+      <div class="field">
+        <label for="admin-token">Admin Passkey</label>
+        <input id="admin-token" type="password" placeholder="Enter admin token (default: admin123)" required />
+      </div>
+
+      <div class="field">
+        <label>Excel File (.xlsx)</label>
+        <div class="dropzone" id="dropzone">
+          <input id="excel-file" type="file" accept=".xlsx" />
+          <div class="dz-title">Click to choose an .xlsx file or drag &amp; drop here</div>
+          <div class="dz-hint">Replaces the active dataset immediately after column check</div>
+          <div class="file-picked" id="file-picked">No file selected</div>
+        </div>
+      </div>
+
+      <button type="submit" id="upload-btn">Upload &amp; Activate Sheet</button>
+    </form>
+
+    <div id="status-msg" class="msg"></div>
+
+    <div class="cols-note">
+      Required columns: email, salary, raise_amount, new_salary
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://127.0.0.1:8000";
+
+    const form = document.getElementById("upload-form");
+    const tokenInput = document.getElementById("admin-token");
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("excel-file");
+    const filePicked = document.getElementById("file-picked");
+    const uploadBtn = document.getElementById("upload-btn");
+    const statusMsg = document.getElementById("status-msg");
+
+    let selectedFile = null;
+
+    function showStatus(text, isOk = true) {
+      statusMsg.textContent = text;
+      statusMsg.className = `msg show ${isOk ? "ok" : "err"}`;
+    }
+
+    function setFile(file) {
+      selectedFile = file || null;
+      filePicked.textContent = selectedFile
+        ? `${selectedFile.name} (${(selectedFile.size / 1024).toFixed(1)} KB)`
+        : "No file selected";
+    }
+
+    dropzone.addEventListener("click", () => fileInput.click());
+
+    fileInput.addEventListener("change", () => {
+      if (fileInput.files && fileInput.files[0]) {
+        setFile(fileInput.files[0]);
+      }
+    });
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+
+    dropzone.addEventListener("dragleave", () => {
+      dropzone.classList.remove("dragover");
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      const dropped = e.dataTransfer?.files?.[0];
+      if (dropped) {
+        fileInput.files = e.dataTransfer.files;
+        setFile(dropped);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.className = "msg";
+
+      if (!selectedFile) {
+        showStatus("Please select an .xlsx file first.", false);
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+
+      uploadBtn.disabled = true;
+      uploadBtn.textContent = "Uploading...";
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/admin/upload-excel`, {
+          method: "POST",
+          headers: {
+            "x-admin-token": tokenInput.value.trim(),
+          },
+          body: formData,
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.detail || "Upload failed.");
+        }
+
+        showStatus(
+          `${data.message} Rows loaded: ${data.employee_rows} | Columns: ${data.columns.join(", ")}`,
+          true
+        );
+      } catch (err) {
+        showStatus(err.message, false);
+      } finally {
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = "Upload & Activate Sheet";
+      }
+    });
+  </script>
+</body>
+</html>
